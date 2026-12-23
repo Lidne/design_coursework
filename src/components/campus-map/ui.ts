@@ -18,6 +18,7 @@ const icons: Record<string, string> = {
   Общежития: 'M3 20V5m18 15v-8a2 2 0 0 0-2-2h-7v6M3 16h18M7 13a2 2 0 1 1 0-4 2 2 0 1 1 0 4',
   Магазины: 'M4 8h16l1 13H3zM8 10V6a4 4 0 1 1 8 0v4',
   Транспорт: 'M5 18V5q0-3 7-3t7 3v13H5Zm2 0v3m10-3v3M5 11h14M8 15h1m6 0h1',
+  Трамвай: 'M9 3h6m-3 0-2 3m2-3 2 3M6 19V8q0-2 6-2t6 2v11H6Zm2 0-1 3m9-3 1 3M6 12h12M9 16h1m4 0h1',
   Аптеки: 'M4 9h5V4h6v5h5v6h-5v5H9v-5H4z',
   Корпуса: 'M3 20h18M5 20V9h14v11M3 9l9-6 9 6M9 12v5m6-5v5',
 }
@@ -28,7 +29,7 @@ export function matches(p: Place, group: string) {
   return (
     group === 'Все' ||
     p.kind === group ||
-    (group === 'Транспорт' && !!p.direction) ||
+    (group === 'Транспорт' && (!!p.direction || p.kind === 'Трамвай')) ||
     (group === 'Магазины' && ['Аптеки', 'Печать'].includes(p.kind)) ||
     (group === 'Корпуса' && ['Спорт', 'Библиотеки'].includes(p.kind))
   )

@@ -19,10 +19,11 @@ body:has(.map.expanded) {
 .map [hidden] {
   display: none !important;
 }
-.map .card:focus {
+.map .card:focus,
+.map canvas[data-pointer-focus]:focus {
   outline: none;
 }
-.map :focus-visible:not(.card) {
+.map :focus-visible:not(.card, canvas[data-pointer-focus]) {
   outline: 3px solid var(--map-focus);
   outline-offset: -3px;
 }
@@ -386,6 +387,9 @@ body:has(.map.expanded) {
   fill: currentColor;
   stroke-width: 1;
   transform: rotate(32deg);
+}
+.map .markers .pin.tram {
+  color: var(--map-tram);
 }
 .map .markers .pin.aircraft,
 .map .markers .pin.chosen {
