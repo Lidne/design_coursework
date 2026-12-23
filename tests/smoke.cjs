@@ -38,7 +38,11 @@ async function check() {
     }
 
     const catalog = page.locator('#dorms')
-    const disclosures = page.locator('#dorms > summary, #faq details > summary')
+    const disclosures = page.locator('#dorms > summary, #student-benefits > summary, #faq details > summary')
+    assert.equal(await page.locator('#student-benefits').count(), 1)
+    assert.ok(await page.locator('#student-benefits a[href="https://education.github.com/pack"]').count() > 0)
+    assert.equal(await page.locator('#student-discounts').count(), 1)
+    assert.ok(!(await page.locator('#course-chat').innerText()).includes('не заменяет чат'))
     for (const summary of await disclosures.all()) {
       await summary.focus()
       await summary.press('Enter')
@@ -57,10 +61,13 @@ async function check() {
     await page.setViewportSize({ width: 360, height: 800 })
     await page.goto(url)
     const menu = page.locator('.menu')
+    assert.equal(await menu.innerText(), 'Меню')
     await menu.click()
     assert.equal(await menu.getAttribute('aria-expanded'), 'true')
+    assert.equal(await menu.innerText(), 'Меню')
     await page.keyboard.press('Escape')
     assert.equal(await menu.getAttribute('aria-expanded'), 'false')
+    assert.equal(await menu.innerText(), 'Меню')
     assert.equal(await menu.evaluate(el => el === document.activeElement), true)
     await menu.press('Enter')
     await page.locator('#navigation a[href="#housing"]').click()

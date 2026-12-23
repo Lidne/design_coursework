@@ -674,6 +674,18 @@ details[open] > summary::after { transform: translateY(3px) rotate(225deg); }
   white-space: nowrap;
 }
 .catalog-body { padding: 0 var(--pad) 22px; }
+#student-benefits[open] { background: transparent; border-color: transparent; box-shadow: none; }
+#student-benefits[open] > summary { background: var(--surface); }
+#student-benefits .catalog-body { padding: var(--gap) 0 0; }
+.benefits-grid .panel:last-child { grid-column: 1 / -1; }
+@media (min-width: 1101px) {
+  .benefits-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .benefits-grid .panel, .benefits-grid .panel:last-child { grid-column: span 2; }
+  .benefits-grid .panel:nth-child(-n+2) { grid-column: span 3; }
+}
+.benefits-note { margin: 14px var(--pad) 0; font-size: .875rem; }
+.student-discounts { margin-top: var(--gap); }
+
 .dorm-list { margin-top: 14px; padding: 0; list-style: none; }
 .dorm-list li {
   display: grid;

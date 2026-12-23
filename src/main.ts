@@ -8,7 +8,6 @@ function setMenu(open: boolean) {
   siteNav.classList.toggle('open', open)
   navBackdrop.classList.toggle('open', open)
   menu.setAttribute('aria-expanded', String(open))
-  menu.textContent = open ? 'Закрыть' : 'Меню'
   document.body.style.overflow = open && innerWidth <= 1100 ? 'hidden' : ''
 }
 
