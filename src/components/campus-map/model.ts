@@ -40,3 +40,4 @@ export const heights = new Map(data.buildings.map((b) => [b.id, Math.max(...b.pa
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 export const places = data.places
 export const byId = new Map(places.map((p) => [p.id, p]))
+export const aircraft = byId.get('campus/su-27')!

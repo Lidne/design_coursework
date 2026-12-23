@@ -1,11 +1,11 @@
 import * as T from 'three'
-import { places, type Place } from './model'
+import { aircraft, places, type Place } from './model'
 import { matches, type UI } from './ui'
 import type { sceneFor } from './scene'
 
 export function interactions(
   canvas: HTMLCanvasElement,
-  { buildings, view }: ReturnType<typeof sceneFor>,
+  { buildings, view, jet }: ReturnType<typeof sceneFor>,
   ui: UI,
   signal: AbortSignal,
 ) {
@@ -20,7 +20,8 @@ export function interactions(
     const r = canvas.getBoundingClientRect()
     vec.set(((e.clientX - r.left) * 2) / r.width - 1, 1 - ((e.clientY - r.top) * 2) / r.height)
     ray.setFromCamera(vec, camera)
-    const hit = ray.intersectObject(buildings.mesh, false)[0]
+    const hit = ray.intersectObjects([buildings.mesh, jet], false)[0]
+    if (hit?.object === jet) return aircraft
     if (hit?.faceIndex == null) return
     const id = buildings.owners[hit.faceIndex]
     const items = places.filter((p) => p.b === id)

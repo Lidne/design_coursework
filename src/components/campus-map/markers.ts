@@ -1,5 +1,5 @@
 import { Vector3, type OrthographicCamera } from 'three'
-import { places, heights, type Point } from './model'
+import { aircraft, places, heights, type Point } from './model'
 import { icon, matches, type UI } from './ui'
 
 const key = ['ГАК', '3', '7', '1', '2', '5', '24А', '24Б', 'ДК', 'В', '4']
@@ -12,6 +12,7 @@ export function markers({ get, state }: UI, camera: OrthographicCamera) {
     button.title = p.name
     button.setAttribute('aria-label', p.name)
     button.className = p.direction ? 'metro' : p.label ? 'number' : 'pin'
+    if (p === aircraft) button.classList.add('aircraft')
     if (p.direction) button.innerHTML = '<b>М</b> ' + p.name + ' <i>➜</i>'
     else if (p.label) button.textContent = p.label
     else {
@@ -59,7 +60,7 @@ export function markers({ get, state }: UI, camera: OrthographicCamera) {
     function priority({ p }: (typeof items)[number]) {
       return p === state.selected
         ? 0
-        : p.direction
+        : p === aircraft || p.direction
           ? 1
           : key.includes(p.label)
             ? 2 + key.indexOf(p.label)
@@ -80,6 +81,12 @@ export function markers({ get, state }: UI, camera: OrthographicCamera) {
       )
         continue
       let [x, y] = project(p.p, heights.get(p.b) || 0)
+      if (p === aircraft) {
+        button.classList.toggle('full', selected)
+        button.classList.toggle('chosen', selected)
+        if (selected || scale < 1.4) put(button, x, y - scale * 17 - 19, selected ? 160 : 32, 32)
+        continue
+      }
       if (p.direction) {
         if (state.edit >= 0) continue
         const [u, v] = project(p.direction)

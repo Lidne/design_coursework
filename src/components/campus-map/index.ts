@@ -1,6 +1,6 @@
 import * as T from 'three'
 import type { MapTheme } from './theme'
-import { data, reduced } from './model'
+import { aircraft, data, reduced } from './model'
 import { sceneFor } from './scene'
 import { interfaceFor } from './ui'
 import { interactions } from './interaction'
@@ -46,13 +46,15 @@ export function mount(root: HTMLElement, theme: MapTheme) {
             )
             .join(''),
         )
-        .join('') + '<polyline stroke="var(--map-route)" stroke-width="6"/>'
+        .join('') +
+      `<path transform="translate(${aircraft.p.join(' ')})" fill="var(--map-accent)" stroke="var(--map-panel)" stroke-width="2" d="M0 -19L4 -5L16 5V9L3 6L2 12L8 16V18L0 16L-8 18V16L-2 12L-3 6L-16 9V5L-4 -5Z"/>` +
+      '<polyline stroke="var(--map-route)" stroke-width="6"/>'
     viewport.replaceChildren(svg)
     state.frame = state.zoom = () => {}
     state.update = () => {
       svg.querySelector('polyline')!.setAttribute('points', state.points.join(' '))
       const ids = new Set([state.selected, ...state.ends].map((p) => p?.b))
-      svg.querySelectorAll<SVGPathElement>('path').forEach((el) => {
+      svg.querySelectorAll<SVGPathElement>('path[data-building]').forEach((el) => {
         el.style.fill = ids.has(el.dataset.building) ? 'var(--map-primary)' : ''
       })
     }

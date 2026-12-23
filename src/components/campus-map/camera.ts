@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { data, reduced, type Point } from './model'
+import { aircraft, data, reduced, type Point } from './model'
 
 export function createCamera(canvas: HTMLCanvasElement, invalidate: () => void) {
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 1, 5000)
@@ -34,7 +34,7 @@ export function createCamera(canvas: HTMLCanvasElement, invalidate: () => void) 
     for (const [x, z] of points) bounds.expandByPoint(new T.Vector2(c * x - s * z, s * x + c * z))
     const center = bounds.getCenter(new T.Vector2()),
       size = bounds.getSize(new T.Vector2())
-    const margin = overview ? 52 : points.length === 1 ? 210 : 95
+    const margin = overview ? 52 : points.length === 1 ? (points[0] === aircraft.p ? 68 : 210) : 95
     const zoom = Math.min(
       (width * (overview ? 0.91 : 0.83)) / (size.x + margin),
       (height * 0.88) / (size.y * cos + margin),

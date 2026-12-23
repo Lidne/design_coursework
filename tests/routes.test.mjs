@@ -38,6 +38,13 @@ const tunnelNodes = new Set(data.tunnelNodes.map((i) => data.nodes[i]))
 const permitted = router({ nodes: data.nodes, edges: [...data.edges, ...data.passEdges] })
 const doors = (label) => data.places.find((p) => p.label === label).access
 const dorm = data.places.find((p) => p.name === 'Общежитие №5')
+test('training Su-27 has a clear display area and a walkable approach', () => {
+  const jet = data.places.find((p) => p.id === 'campus/su-27')
+  assert.deepEqual(jet.p, [24.64, 333.95])
+  assert.ok(data.trees.every(([x, z]) => Math.hypot(x - jet.p[0], z - jet.p[1]) > 21))
+  assert.ok(walk(doors('А'), jet.access)?.length > 0)
+  assert.ok(permitted(doors('А'), jet.passAccess)?.length > 0)
+})
 test('real campus graph', () => {
   const path = walk(doors('24А'), doors('А'))
   assert.ok(path?.length > 300)

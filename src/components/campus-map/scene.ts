@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { MapPalette } from './theme'
+import { createAircraft } from './aircraft'
 import { island } from './island'
 import { architecture } from './buildings'
 import { environment } from './environment'
@@ -16,6 +17,8 @@ export function sceneFor(canvas: HTMLCanvasElement, invalidate: () => void, pale
   const paintIsland = island(scene)
   const buildings = architecture(scene)
   const decor = environment(scene)
+  const jet = createAircraft()
+  scene.add(jet)
   function applyTheme(next: MapPalette) {
     sun.color.set(next.sun)
     fill.color.set(next.skyLight)
@@ -26,5 +29,5 @@ export function sceneFor(canvas: HTMLCanvasElement, invalidate: () => void, pale
   }
   applyTheme(palette)
   const view = createCamera(canvas, invalidate)
-  return { renderer, scene, view, buildings, applyTheme }
+  return { renderer, scene, view, buildings, jet, applyTheme }
 }

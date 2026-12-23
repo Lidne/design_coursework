@@ -315,6 +315,12 @@ body:has(.map.expanded) {
   padding: 0 8px;
   max-width: 182px;
 }
+.map .pin.aircraft svg {
+  fill: currentColor;
+  stroke-width: 1;
+  transform: rotate(32deg);
+}
+.map .markers .pin.aircraft,
 .map .markers .pin.chosen {
   background: var(--map-primary);
   color: white;

@@ -360,6 +360,15 @@ place(
     alias="мост",
     desc="Подход со стороны кампуса. Дорога проходит над улицей Константина Царёва.",
 )
+aircraft = local(37.497828, 55.810245)
+place(
+    "campus/su-27",
+    "Учебный Су-27",
+    "Достопримечательности",
+    aircraft,
+    alias="самолёт су27 су 27 su-27 su27 истребитель",
+    desc="Учебный самолёт с бортовым номером 04 на площадке у ГУК.",
+)
 build_network(
     data, border, buildings, roads, paths, barriers, crossings, ways, nodes, xy, point
 )
@@ -421,6 +430,9 @@ for j in range(6200):
     tree(x, y)
     if len(data["trees"]) >= 570:
         break
+# Clear the display area after generation so the remaining trees stay in place.
+assert solid.distance(Point(aircraft)) > 18
+data["trees"] = [t for t in data["trees"] if math.dist(t[:2], aircraft) > 21]
 assert all(p["name"] and (not p["b"] or p["b"] in buildings) for p in data["places"])
 assert all(
     p.get("direction") or (p["access"] and p["passAccess"]) for p in data["places"]
