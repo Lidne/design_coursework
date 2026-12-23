@@ -1,0 +1,99 @@
+@import "@fontsource-variable/manrope";
+
+:root {
+  --blue: #1359eb;
+  --ink: #101c37;
+  --line: #dfe6f1;
+  font: 600 16px/1.5 "Manrope Variable", sans-serif;
+  color: var(--ink);
+  scroll-padding-top: 24px;
+}
+* { box-sizing: border-box }
+body { width: min(92%, 1320px); margin: auto }
+a { color: inherit; text-decoration: none }
+button { cursor: pointer; font: inherit; color: inherit; background: white; border: none }
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+header, nav, footer, .brand, .cta, .label { display: flex; align-items: center }
+header, footer { justify-content: space-between; padding: 26px 0 }
+.brand { gap: 12px; color: var(--blue); font-weight: 800; line-height: 1 }
+.brand b { font: 1000 34px/1 Arial, sans-serif; letter-spacing: -2px; transform: skew(-14deg) }
+.brand span { border-left: 1px solid #bac7db; padding-left: 12px; font-size: 24px }
+nav { gap: clamp(18px, 2.5vw, 40px); font-size: 15px; font-weight: 700 }
+nav a:hover, footer a:hover, summary:hover { color: var(--blue) }
+.menu { display: none }
+.hero {
+  padding: clamp(40px, 4.6vw, 70px);
+  border-radius: 32px;
+  background: url(plane.svg) right center / 51% auto no-repeat,
+    linear-gradient(110deg, #eff6ff, #dcecff 46%, #8abfff);
+}
+.label { color: #104fcb; font-size: 15px; font-weight: 750; gap: 10px }
+.label::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--blue) }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(52px, 6.05vw, 87px); line-height: 1.01; letter-spacing: -.065em; margin: 25px 0 }
+p { color: #475675; font-weight: 550; font-size: 18px }
+.cta {
+  width: fit-content; gap: 12px; margin-top: 32px; border-radius: 14px;
+  padding: 16px 24px; background: var(--blue); color: white; font-weight: 750;
+}
+.cta:hover { background: #0645c8 }
+main > * + * { margin-top: 60px }
+h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.15; letter-spacing: -.05em; margin-bottom: 26px }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px }
+.cards button {
+  display: grid; justify-items: start; gap: 22px; position: relative;
+  padding: 23px; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -.035em; font-weight: 750;
+  border: 1px solid var(--line); border-radius: 22px; text-align: left;
+  transition: background .2s, border-color .2s;
+}
+.cards svg { background: #edf4ff; width: 50px; height: 50px; padding: 11px; border-radius: 15px; color: var(--blue) }
+.cards button::after { content: "↗"; position: absolute; top: 16px; right: 22px; color: #7786a0; font: 24px Arial }
+.cards button:hover { background: #f5f9ff; border-color: #9abbff }
+.poster {
+  padding: 46px; min-height: 270px; border-radius: 24px;
+  background: url(components/campus-map/poster.svg) right center / auto 100% no-repeat, #edf5ff;
+}
+.poster p { max-width: min(45%, 340px); margin-top: 16px }
+.topics section, summary, footer { border-top: 1px solid var(--line); padding: 24px 0 }
+.topics section { display: grid; grid-template-columns: 40% 1fr; align-items: center }
+.topics h2 { font-size: 26px; margin: 0 }
+summary { cursor: pointer; font-size: 20px; font-weight: 700 }
+details p { padding-bottom: 24px }
+footer { margin-top: 60px; color: var(--blue) }
+dialog { width: min(92%, 460px); border: none; border-radius: 24px; padding: 32px; color: inherit }
+dialog::backdrop { background: #08183570 }
+
+@media (max-width: 1000px) {
+  header { position: relative; padding: 18px 0 }
+  .menu { display: block; background: #edf4ff; color: var(--blue); padding: 10px 18px; border-radius: 12px }
+  nav { display: none; position: absolute; top: 100%; width: 100%; background: white; padding: 16px 0 30px; z-index: 1 }
+  nav.open { display: flex; flex-direction: column; align-items: start }
+  .cards { grid-template-columns: repeat(2, 1fr) }
+  .hero { padding: 32px; background-size: 45% auto, cover }
+  .hero p { max-width: 54% }
+  .poster { background-size: 50% auto }
+}
+@media (max-width: 740px) {
+  .hero {
+    padding: 28px 6% min(62vw, 340px); border-radius: 22px;
+    background-size: min(85vw, 460px) auto, cover;
+    background-position: right bottom, center;
+  }
+  .label { font-size: clamp(11px, 3.3vw, 14px); gap: 6px }
+  h1 { font-size: min(10.4vw, 66px); margin: 18px 0 }
+  p { font-size: 16px }
+  .wide { display: none }
+  .hero p { max-width: none }
+  .cta { margin-top: 20px; padding: 12px 16px }
+  main > * + * { margin-top: 38px }
+  h2 { margin-bottom: 18px }
+  .cards { gap: 10px }
+  .cards button { padding: 14px; border-radius: 16px; font-size: clamp(14px, 3.8vw, 18px); gap: 16px }
+  .cards button::after { top: 12px; right: 12px; font-size: 19px }
+  .cards svg { width: 40px; height: 40px; padding: 8px; border-radius: 12px }
+  .poster { padding: 24px 24px 48vw; background-position: center bottom; background-size: 90% auto }
+  .poster p { max-width: none }
+  .topics section { display: block }
+  .topics h2 { margin-bottom: 10px; font-size: 22px }
+  summary { font-size: 17px }
+}

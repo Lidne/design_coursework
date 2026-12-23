@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Гид первокурсника · Институт № 8 МАИ</title>
+  <link rel="icon" href="/src/icon.svg">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top" aria-label="МАИ, институт 8"><b>МАИ</b><span>08</span></a>
+    <nav id="navigation">
+      <a href="#services">Сервисы</a>
+      <a href="#campus">Карта кампуса</a>
+      <a href="#housing">Общежития</a>
+      <a href="#money">Стипендии</a>
+      <a href="#sport">Спорт</a>
+      <a href="#life">Студжизнь</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="menu" aria-controls="navigation" aria-expanded="false">Меню</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="label">Институт № 8 · Компьютерные науки</div>
+      <h1>Гид<br>первокурсника</h1>
+      <p>Всё для старта в МАИ — от расписания занятий<br class="wide"> до заселения в общежитие.</p>
+      <a class="cta" href="#campus">
+        <svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>
+        Карта кампуса
+      </a>
+    </section>
+
+    <section id="services">
+      <h2>Цифровые сервисы</h2>
+      <div class="cards">
+        <button data-info="Здесь появятся ссылки на расписание МАИ и ботов в Telegram и MAX.">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h.2M8 17h1m3 0h1"/></svg>
+          Расписание
+        </button>
+        <button data-info="Добавим ссылку на кабинет студента и инструкцию по восстановлению доступа.">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-8.5 17-8.5 17 0"/></svg>
+          Личный кабинет
+        </button>
+        <button data-info="Здесь будет ссылка на систему электронного обучения и инструкция по поиску курсов.">
+          <svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></svg>
+          LMS
+        </button>
+        <button data-info="Здесь будет приглашение в чат первого курса института № 8 в MAX.">
+          <svg viewBox="0 0 24 24"><path d="M8 20 3 22l1.2-5A9 9 0 1 1 8 20Z M8 12h.1m3.9 0h.1m3.9 0h.1"/></svg>
+          Чат курса
+        </button>
+      </div>
+    </section>
+
+    <section id="campus">
+      <h2>Карта кампуса</h2>
+      <div class="poster">
+        <div class="label">3D-карта в разработке</div>
+        <p>Здесь можно будет найти корпус и построить пеший маршрут.</p>
+      </div>
+    </section>
+
+    <div class="topics">
+      <section id="housing"><h2>Общежития</h2><p>Каталог, документы для заселения и правила проживания.</p></section>
+      <section id="money"><h2>Стипендии и льготы</h2><p>Виды выплат, материальная помощь и льготный проезд.</p></section>
+      <section id="sport"><h2>Физкультура и спорт</h2><p>Запись в секции, спортивные площадки и условия зачёта.</p></section>
+      <section id="life"><h2>Студжизнь</h2><p>Объединения, IT-клубы, хакатоны и места для самостоятельной работы.</p></section>
+    </div>
+
+    <section id="faq">
+      <h2>Частые вопросы</h2>
+      <details><summary>Где получить справку с места учёбы?</summary><p>Здесь появятся порядок заказа справки и контакты учебного управления.</p></details>
+      <details><summary>Что делать, если потерял пропуск?</summary><p>Добавим инструкцию по восстановлению пропуска и часы приёма.</p></details>
+      <details><summary>Как восстановить доступ к личному кабинету?</summary><p>Здесь будут инструкция и контакты технической поддержки.</p></details>
+    </section>
+  </main>
+  <footer>МАИ · Институт № 8 <a href="#top">Наверх ↑</a></footer>
+  <dialog aria-labelledby="service-title">
+    <h2 id="service-title"></h2>
+    <p></p>
+    <form method="dialog"><button class="cta">Закрыть</button></form>
+  </dialog>
+</body>
+</html>

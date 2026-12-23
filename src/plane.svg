@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 500">
+  <defs>
+    <linearGradient id="wing" x2=".4" y2="1">
+      <stop stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#c1d9ff"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="1" y2=".6">
+      <stop stop-color="#79b6ff"/><stop offset=".65" stop-color="#1259ef"/><stop offset="1" stop-color="#0031c0"/>
+    </linearGradient>
+    <linearGradient id="tip" x1="1" x2=".25" y2="1">
+      <stop stop-color="#fff"/><stop offset=".7" stop-color="#fafdff"/><stop offset="1" stop-color="#c2dbff"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-50%" width="200%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
+    <path id="star" d="M0-19Q2-2 16 0Q2 2 0 19Q-2 2-16 0Q-2-2 0-19"/>
+  </defs>
+  <g fill="none" stroke="white" opacity=".56">
+    <circle cx="390" cy="264" r="310"/><circle cx="390" cy="264" r="240"/>
+    <path d="M80 264h620M390 0v500" stroke-dasharray="3 7"/>
+  </g>
+  <path fill="none" stroke="#286cf9" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="8 10" d="M-80 515C227 466 184 318 118 351S143 501 308 283"/>
+  <path d="M159 233 591 85 449 427 325 338 270 370 272 295Z" fill="#2263cc" opacity=".28" filter="url(#shadow)"/>
+  <path fill="url(#wing)" d="M97 184 593 58 249 254Z"/>
+  <path fill="url(#fold)" d="M249 254 593 58 265 369Z"/>
+  <path fill="#123ba9" d="M265 369 298 272 593 58Z"/>
+  <path fill="url(#tip)" d="M298 272 593 58 442 394Z"/>
+  <path fill="#fff" d="M298 272 593 58 305 273 442 394Z"/>
+  <use href="#star" x="160" y="90" fill="#fff"/>
+  <use href="#star" x="565" y="350" fill="#2364ff"/>
+  <use href="#star" transform="translate(340 435) scale(.6)" fill="#fff"/>
+  <use href="#star" transform="translate(110 285) scale(.6)" fill="#2364ff"/>
+</svg>

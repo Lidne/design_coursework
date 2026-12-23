@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 270">
+  <defs>
+    <g id="block">
+      <path fill="#adcaff" d="M0 0 90 45v50L0 50Z"/>
+      <path fill="#729fec" d="M90 45 135 22.5v50L90 95Z"/>
+      <path fill="white" d="M0 0 45-22.5 135 22.5 90 45Z"/>
+    </g>
+  </defs>
+  <path fill="#d1e4ff" d="M40 140 270 25 500 140 270 255Z"/>
+  <use href="#block" x="202" y="46"/>
+  <use href="#block" x="310" y="100"/>
+  <use href="#block" x="95" y="100"/>
+  <use href="#block" x="200" y="154"/>
+  <path fill="#145bff" d="M270 178c-9-14-35-37-35-62a35 35 0 0 1 70 0c0 25-26 48-35 62"/>
+  <circle cx="270" cy="116" r="13" fill="white"/>
+</svg>
