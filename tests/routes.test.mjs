@@ -45,6 +45,21 @@ test('training Su-27 has a clear display area and a walkable approach', () => {
   assert.ok(walk(doors('А'), jet.access)?.length > 0)
   assert.ok(permitted(doors('А'), jet.passAccess)?.length > 0)
 })
+test('tram tracks, platforms and stops are present and reachable', () => {
+  const stops = data.places.filter((p) => p.kind === 'Трамвай')
+  assert.equal(stops.length, 4)
+  assert.ok(data.trams.length >= 20)
+  assert.ok(data.tramPlatforms.length >= 8)
+  assert.equal(data.busPlatforms.length, data.places.filter((p) => p.kind === 'Транспорт').length)
+  for (const s of stops) {
+    assert.ok(walk(doors('А'), s.access)?.length > 0, s.name)
+    assert.ok(permitted(doors('А'), s.passAccess)?.length > 0, s.name)
+  }
+  const len = data.places.find((p) => p.id === 'node/11853966898')
+  const panf = data.places.find((p) => p.id === 'node/752509859')
+  assert.ok(len && walk(doors('А'), len.access)?.length > 0 && permitted(doors('А'), len.passAccess)?.length > 0)
+  assert.ok(panf && walk(doors('А'), panf.access)?.length > 0 && permitted(doors('А'), panf.passAccess)?.length > 0)
+})
 test('real campus graph', () => {
   const path = walk(doors('24А'), doors('А'))
   assert.ok(path?.length > 300)

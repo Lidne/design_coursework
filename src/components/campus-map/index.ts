@@ -47,6 +47,14 @@ export function mount(root: HTMLElement, theme: MapTheme, options: MapUIOptions 
             .join(''),
         )
         .join('') +
+      data.trams
+        .map(
+          (l) =>
+            '<path fill="none" stroke="var(--map-tram)" stroke-opacity="0.55" stroke-width="2" d="M' +
+            l.join('L') +
+            '"/>',
+        )
+        .join('') +
       `<path transform="translate(${aircraft.p.join(' ')})" fill="var(--map-accent)" stroke="var(--map-panel)" stroke-width="2" d="M0 -19L4 -5L16 5V9L3 6L2 12L8 16V18L0 16L-8 18V16L-2 12L-3 6L-16 9V5L-4 -5Z"/>` +
       '<polyline stroke="var(--map-route)" stroke-width="6"/>'
     viewport.replaceChildren(svg)

@@ -13,6 +13,7 @@ export function markers({ get, state }: UI, camera: OrthographicCamera) {
     button.setAttribute('aria-label', p.name)
     button.className = p.direction ? 'metro' : p.label ? 'number' : 'pin'
     if (p === aircraft) button.classList.add('aircraft')
+    if (p.kind === 'Трамвай') button.classList.add('tram')
     if (p.direction) button.innerHTML = '<b>М</b> ' + p.name + ' <i>➜</i>'
     else if (p.label) button.textContent = p.label
     else {
@@ -104,7 +105,10 @@ export function markers({ get, state }: UI, camera: OrthographicCamera) {
         !category &&
         scale < 1.25 &&
         !key.includes(p.label) &&
-        (small || !['way/50501727', 'way/68047486', 'node/752510416', 'node/6189885778'].includes(p.id))
+        (small ||
+          !['way/50501727', 'way/68047486', 'node/752510416', 'node/6189885778', 'node/4378980852'].includes(
+            p.id,
+          ))
       )
         continue
       if (!selected && !category && scale < 2.1 && !p.label && p.kind === 'Переходы') continue

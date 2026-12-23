@@ -71,6 +71,33 @@ function paint(map: T.CanvasTexture, colors: MapPalette['ground'], shadow: boole
     for (const [w, l] of data.roads) if (w >= 7) stroke(l, 0.7, colors.stripe)
     ctx.setLineDash([])
     for (const [w, l] of data.paths) stroke(l, w, colors.path)
+    // Tram track beds, sleepers, twin steel rails, and stop platforms from OSM.
+    ctx.lineCap = 'butt'
+    for (const track of data.trams) stroke(track, 2.3, colors.tramBed)
+    ctx.setLineDash([0.55, 1.55])
+    for (const track of data.trams) stroke(track, 2.45, colors.tramTie)
+    ctx.setLineDash([])
+    for (const offset of [-0.72, 0.72]) {
+      for (const track of data.trams) {
+        ctx.beginPath()
+        for (let i = 1; i < track.length; i++) {
+          const [x1, y1] = track[i - 1],
+            [x2, y2] = track[i]
+          const len = Math.hypot(x2 - x1, y2 - y1)
+          if (len < 1e-4) continue
+          const nx = (-(y2 - y1) / len) * offset,
+            ny = ((x2 - x1) / len) * offset
+          ctx.moveTo(x1 + nx, y1 + ny)
+          ctx.lineTo(x2 + nx, y2 + ny)
+        }
+        ctx.strokeStyle = colors.tramRail
+        ctx.lineWidth = 0.48
+        ctx.stroke()
+      }
+    }
+    for (const plat of data.tramPlatforms) stroke(plat, 2.4, colors.tramPlatform)
+    for (const plat of data.busPlatforms) stroke(plat, 2.6, colors.busPlatform)
+    ctx.lineCap = 'round'
     for (const [x, z, w, a] of data.crossings) {
       ctx.save()
       ctx.translate(x, z)

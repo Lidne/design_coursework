@@ -53,10 +53,14 @@ export function interactions(
       down = e.isPrimary && e.button === 0 ? e : undefined
       reset()
       if (e.pointerType === 'touch' && !state.active) e.stopImmediatePropagation()
-      else canvas.focus({ preventScroll: true })
+      else {
+        canvas.dataset.pointerFocus = ''
+        canvas.focus({ preventScroll: true })
+      }
     },
     { capture: true, signal },
   )
+  canvas.addEventListener('blur', () => delete canvas.dataset.pointerFocus, { signal })
   canvas.addEventListener(
     'pointermove',
     (e) => {
