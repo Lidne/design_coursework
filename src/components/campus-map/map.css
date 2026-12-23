@@ -1,0 +1,515 @@
+.map {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--map-ink);
+  font-size: 14px;
+  background: radial-gradient(ellipse at 46% 40%, var(--map-sky), var(--map-horizon));
+}
+.map.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  height: 100dvh;
+  border-radius: 0;
+}
+body:has(.map.expanded) {
+  overflow: hidden;
+}
+.map [hidden] {
+  display: none !important;
+}
+.map .card:focus {
+  outline: none;
+}
+.map :focus-visible:not(.card) {
+  outline: 3px solid var(--map-focus);
+  outline-offset: -3px;
+}
+.map button {
+  background: var(--map-panel);
+  border-radius: 12px;
+  padding: 0 14px;
+  min-height: 44px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  white-space: nowrap;
+  font-weight: 730;
+}
+.map button:hover {
+  background: var(--map-soft);
+  color: var(--map-accent);
+}
+.map button[aria-pressed='true'],
+.map .actions button:last-child {
+  background: var(--map-primary);
+  color: white;
+}
+.map [data-action] {
+  display: grid;
+  place-items: center;
+}
+.map svg {
+  width: 20px;
+  height: 20px;
+}
+.map button:has(> svg) {
+  width: 44px;
+  padding: 0;
+}
+.viewport {
+  position: absolute;
+  inset: 62px 0 30px;
+}
+.map canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  animation: appear 0.32s;
+}
+.map:not(.active) canvas {
+  touch-action: pan-y !important;
+}
+.map .toolbar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  pointer-events: none;
+}
+.map :is(.toolbar > *, .controls, .results, .card, .gestures, .tip) {
+  background: var(--map-panel);
+  box-shadow: var(--map-shadow);
+  border-radius: 15px;
+  pointer-events: auto;
+}
+.map .find {
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  gap: 9px;
+  color: var(--map-muted);
+  width: clamp(245px, 24vw, 315px);
+}
+.map .find input {
+  min-width: 0;
+  flex: 1;
+  color: var(--map-ink);
+  font: inherit;
+  background: none;
+  border: 0;
+  height: 44px;
+}
+.map [data-action='route'] {
+  color: var(--map-accent);
+  background: var(--map-soft);
+}
+.map .filters {
+  display: flex;
+  overflow: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+.map .filters button {
+  padding: 0 clamp(9px, 1vw, 16px);
+}
+.map [data-action='expand'] {
+  margin-left: auto;
+  flex: none;
+}
+.map .controls {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-42%);
+  display: grid;
+}
+.map [data-action='top'] {
+  border-top: 1px solid var(--map-line);
+  border-radius: 0;
+}
+.map :is(.hint, .credit) {
+  position: absolute;
+  bottom: 12px;
+  font-size: 11px;
+  color: var(--map-muted);
+}
+.map .hint {
+  left: 20px;
+}
+.map .credit {
+  right: 20px;
+}
+.map .results,
+.map .card {
+  position: absolute;
+  left: 16px;
+  width: min(320px, 100% - 32px);
+  padding: 16px;
+  max-height: calc(100% - 125px);
+  overflow: auto;
+  animation: appear 0.2s;
+}
+.map .results {
+  z-index: 3;
+  top: 68px;
+  max-height: min(350px, 100% - 90px);
+  padding: 6px;
+}
+.map .results button {
+  text-align: left;
+  width: 100%;
+  padding: 10px;
+  white-space: normal;
+  display: grid;
+  gap: 3px;
+}
+.map .card {
+  bottom: 42px;
+  display: grid;
+  gap: 10px;
+}
+.map .card strong {
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  padding-right: 27px;
+}
+.map .card small,
+.map .results small {
+  color: var(--map-muted);
+  font-size: 12px;
+}
+.map .card small:first-of-type {
+  color: var(--map-accent);
+}
+.map [data-action='close'] {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+.map .find input::placeholder {
+  color: var(--map-muted);
+  opacity: 1;
+}
+.map p {
+  color: var(--map-description);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.map .actions {
+  display: flex;
+  gap: 6px;
+}
+.map .actions button {
+  background: var(--map-soft);
+  color: var(--map-accent);
+  flex: auto;
+  padding: 0 9px;
+}
+.map .permit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.map .permit input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--map-accent);
+}
+.map .stops {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 4px;
+  align-items: center;
+}
+.map .stops button {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-align: left;
+  background: var(--map-field);
+  padding: 0 10px;
+}
+.map .stops button[aria-pressed='true'] {
+  color: var(--map-accent);
+  box-shadow: inset 0 0 0 1.5px;
+}
+.map [data-action='swap'] {
+  grid-area: 1/2/3/3;
+}
+.map .markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.map .markers > * {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  min-height: 0;
+  width: auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.map .number {
+  color: white;
+  background: transparent;
+  text-shadow:
+    0 1px 3px #122344,
+    0 0 4px #193256;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 850;
+  padding: 0 3px;
+  border-radius: 6px;
+}
+.map .number:hover,
+.map .chosen {
+  background: var(--map-primary);
+  color: white;
+  outline: 2px solid white;
+}
+.map .metro,
+.map .pin,
+.map .markers > b {
+  border-radius: 30px;
+  padding: 0 10px;
+  gap: 5px;
+  height: 29px;
+  background: var(--map-panel);
+  box-shadow: var(--map-pin);
+  font-size: 12px;
+}
+.map .metro b {
+  font: 900 13px Arial;
+  color: var(--map-metro);
+}
+.map .metro i {
+  font: 15px Arial;
+  color: var(--map-accent);
+}
+.map .markers .pin,
+.map .markers > b {
+  width: 27px;
+  height: 27px;
+  color: var(--map-accent);
+  padding: 0;
+}
+.map .pin svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.map .pin.full {
+  width: auto;
+  padding: 0 8px;
+  max-width: 182px;
+}
+.map .markers .pin.chosen {
+  background: var(--map-primary);
+  color: white;
+}
+.pin:not(.full) span {
+  display: none;
+}
+.pin span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.map .markers > b {
+  background: var(--map-primary);
+  color: white;
+  z-index: 1;
+  pointer-events: none;
+  border: 2px solid white;
+}
+.map .tip {
+  position: absolute;
+  max-width: min(250px, 95%);
+  padding: 10px 14px;
+  pointer-events: none;
+  font-size: 13px;
+}
+.map .gestures,
+.map.fallback :is(.controls, .gestures, .hint) {
+  display: none;
+}
+.fallback .viewport svg {
+  width: 100%;
+  height: 100%;
+  stroke: none;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 1050px) {
+  .map .toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .map .filters {
+    order: 3;
+    flex-basis: 100%;
+    max-width: max-content;
+  }
+  .map .find {
+    flex: auto;
+  }
+  .map .viewport {
+    top: 110px;
+  }
+  .map .results {
+    width: calc(100% - 32px);
+  }
+}
+@media (pointer: coarse), (max-width: 740px) {
+  .map .gestures {
+    display: grid;
+    position: absolute;
+    bottom: 25px;
+    left: 10px;
+    font-size: 12px;
+    color: var(--map-accent);
+  }
+  .map .hint {
+    display: none;
+  }
+  .map.active .hint {
+    display: block;
+    left: 133px;
+    bottom: 28px;
+    right: 6px;
+    font-size: 10px;
+  }
+  .map .toolbar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+  .map .find {
+    width: calc(100% - 52px);
+    min-width: 0;
+  }
+  .map .find input {
+    font-size: 16px;
+  }
+  .map .controls {
+    right: 8px;
+    top: unset;
+    bottom: 25px;
+    transform: none;
+    display: flex;
+  }
+  .map .controls button {
+    width: 42px;
+  }
+  .map.active .controls {
+    bottom: 72px;
+  }
+  .map.active:not(.has-card) .viewport {
+    bottom: 116px;
+  }
+  .map .viewport {
+    bottom: 72px;
+  }
+  .map .credit {
+    bottom: 4px;
+    right: 10px;
+    font-size: 10px;
+  }
+  .map .number {
+    font-size: 11px;
+  }
+  .map .results {
+    top: 60px;
+  }
+  .map .card {
+    left: 8px;
+    width: calc(100% - 16px);
+    bottom: 74px;
+    max-height: 42%;
+    padding: 12px;
+    gap: 6px;
+  }
+  .map.routing .card {
+    max-height: 49%;
+    gap: 5px;
+    padding: 10px;
+  }
+  .map.routing .card strong {
+    display: none;
+  }
+  .map.routing .card .permit {
+    order: -1;
+    min-height: 28px;
+  }
+  .map.routing .card small {
+    font-size: 11px;
+    line-height: 1.25;
+    color: var(--map-muted);
+  }
+  .map.routing .stops {
+    grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
+  }
+  .map.routing .stops button {
+    display: block;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .map.routing .stops [data-action='swap'] {
+    grid-area: 1/2;
+    display: grid;
+    transform: rotate(90deg);
+    width: 40px;
+  }
+  .map.has-card .controls {
+    bottom: auto;
+    top: 64px;
+    display: grid;
+  }
+  .map.has-card .viewport {
+    bottom: 72px;
+  }
+  .map.has-card .toolbar .filters {
+    display: none;
+  }
+  .map.has-card .viewport {
+    top: 58px;
+  }
+  .map.has-card .controls button {
+    height: 40px;
+    min-height: 36px;
+  }
+  .map .card strong {
+    font-size: 16px;
+  }
+  .map .actions button {
+    min-width: 0;
+  }
+}
+@media (max-width: 365px) {
+  .map .controls button {
+    width: 36px;
+  }
+  .map .gestures {
+    padding: 0 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

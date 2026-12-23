@@ -49,11 +49,10 @@ h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.15; letter-spacing: -.05e
 .cards svg { background: #edf4ff; width: 50px; height: 50px; padding: 11px; border-radius: 15px; color: var(--blue) }
 .cards button::after { content: "↗"; position: absolute; top: 16px; right: 22px; color: #7786a0; font: 24px Arial }
 .cards button:hover { background: #f5f9ff; border-color: #9abbff }
-.poster {
-  padding: 46px; min-height: 270px; border-radius: 24px;
-  background: url(components/campus-map/poster.svg) right center / auto 100% no-repeat, #edf5ff;
-}
-.poster p { max-width: min(45%, 340px); margin-top: 16px }
+.map { height:clamp(550px,85vh,750px);border-radius:24px }
+.map[data-map-theme="dark"] .poster { background-color:var(--map-horizon);background-blend-mode:soft-light }
+.poster { height:100%;background:url(components/campus-map/poster.svg) center / contain no-repeat #edf5ff }
+@media(max-width:740px){.map { height:clamp(470px,82svh,600px) }}
 .topics section, summary, footer { border-top: 1px solid var(--line); padding: 24px 0 }
 .topics section { display: grid; grid-template-columns: 40% 1fr; align-items: center }
 .topics h2 { font-size: 26px; margin: 0 }
@@ -71,7 +70,6 @@ dialog::backdrop { background: #08183570 }
   .cards { grid-template-columns: repeat(2, 1fr) }
   .hero { padding: 32px; background-size: 45% auto, cover }
   .hero p { max-width: 54% }
-  .poster { background-size: 50% auto }
 }
 @media (max-width: 740px) {
   .hero {
@@ -91,8 +89,6 @@ dialog::backdrop { background: #08183570 }
   .cards button { padding: 14px; border-radius: 16px; font-size: clamp(14px, 3.8vw, 18px); gap: 16px }
   .cards button::after { top: 12px; right: 12px; font-size: 19px }
   .cards svg { width: 40px; height: 40px; padding: 8px; border-radius: 12px }
-  .poster { padding: 24px 24px 48vw; background-position: center bottom; background-size: 90% auto }
-  .poster p { max-width: none }
   .topics section { display: block }
   .topics h2 { margin-bottom: 10px; font-size: 22px }
   summary { font-size: 17px }
