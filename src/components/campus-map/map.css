@@ -1,0 +1,678 @@
+.map {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--map-ink);
+  font-size: 14px;
+  background: radial-gradient(ellipse at 46% 40%, var(--map-sky), var(--map-horizon));
+}
+.map.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  height: 100dvh;
+  border-radius: 0;
+}
+body:has(.map.expanded) {
+  overflow: hidden;
+}
+.map [hidden] {
+  display: none !important;
+}
+.map .card:focus {
+  outline: none;
+}
+.map :focus-visible:not(.card) {
+  outline: 3px solid var(--map-focus);
+  outline-offset: -3px;
+}
+.map button {
+  background: var(--map-panel);
+  color: inherit;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 14px;
+  min-height: 44px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  white-space: nowrap;
+  font-weight: 730;
+}
+.map button:hover {
+  background: var(--map-soft);
+  color: var(--map-accent);
+}
+.map button[aria-pressed='true'],
+.map .actions button:last-child {
+  background: var(--map-primary);
+  color: white;
+}
+.map [data-action] {
+  display: grid;
+  place-items: center;
+}
+.map svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.map button:has(> svg) {
+  width: 44px;
+  padding: 0;
+}
+.viewport {
+  position: absolute;
+  inset: 0;
+}
+.map canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  animation: appear 0.32s;
+}
+.map:not(.active) canvas {
+  touch-action: pan-y !important;
+}
+.map .toolbar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  pointer-events: none;
+}
+.map :is(.find, [data-action='expand'], .controls, .results, .card, .gestures, .tip) {
+  background: var(--map-panel);
+  box-shadow: var(--map-shadow);
+  border-radius: 15px;
+  pointer-events: auto;
+}
+.map .find {
+  display: flex;
+  align-items: center;
+  padding-left: 14px;
+  gap: 9px;
+  color: var(--map-muted);
+  width: clamp(235px, 23vw, 305px);
+  border-radius: 100vmax;
+}
+.map .find input {
+  min-width: 0;
+  flex: 1;
+  color: var(--map-ink);
+  font: inherit;
+  background: none;
+  border: 0;
+  height: 44px;
+}
+.map [data-action='route'] {
+  color: var(--map-accent);
+  background: var(--map-soft);
+  border-radius: 100vmax;
+}
+.map .filters {
+  display: flex;
+  gap: 6px;
+  padding: 2px;
+  overflow: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+.map .filters button {
+  padding: 0 clamp(11px, 1vw, 16px);
+  border-radius: 100vmax;
+  background: var(--map-panel);
+  box-shadow: var(--map-shadow);
+  pointer-events: auto;
+}
+.map .filters button:hover {
+  background: var(--map-soft);
+  color: var(--map-accent);
+}
+.map .filters button[aria-pressed='true'] {
+  background: var(--map-primary);
+  color: white;
+  box-shadow: none;
+}
+.map [data-action='expand'] {
+  margin-left: auto;
+  flex: none;
+  border-radius: 100vmax;
+}
+.map .controls {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-42%);
+  display: grid;
+}
+.map [data-action='top'] {
+  border-top: 1px solid var(--map-line);
+  border-radius: 0;
+}
+.map :is(.hint, .credit) {
+  position: absolute;
+  bottom: 12px;
+  z-index: 2;
+  padding: 2px 9px;
+  border-radius: 100vmax;
+  background: color-mix(in oklab, var(--map-panel) 80%, transparent);
+  font-size: 11px;
+  color: var(--map-muted);
+  pointer-events: none;
+}
+.map .hint {
+  left: 16px;
+}
+.map .credit {
+  right: 16px;
+}
+.map .results,
+.map .card {
+  position: absolute;
+  left: 16px;
+  z-index: 3;
+  width: min(320px, 100% - 32px);
+  padding: 16px;
+  max-height: calc(100% - 125px);
+  overflow: auto;
+  animation: appear 0.2s;
+}
+.map .results {
+  z-index: 4;
+  top: 68px;
+  max-height: min(320px, 100% - 100px);
+  padding: 6px;
+  overscroll-behavior: contain;
+}
+.map .results button {
+  text-align: left;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--map-line);
+  white-space: normal;
+  display: grid;
+  gap: 2px;
+}
+.map .results button:first-child {
+  border-radius: 10px 10px 0 0;
+}
+.map .results button:last-child {
+  border-bottom: 0;
+  border-radius: 0 0 10px 10px;
+}
+.map .results button:only-child {
+  border-radius: 10px;
+}
+.map .results p {
+  padding: 12px;
+  text-align: center;
+  color: var(--map-muted);
+}
+.map .card {
+  bottom: 42px;
+  display: grid;
+  gap: 10px;
+}
+.map .card strong {
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  padding-right: 36px;
+}
+.map .card small,
+.map .results small {
+  color: var(--map-muted);
+  font-size: 12px;
+}
+.map .card small:first-of-type {
+  color: var(--map-accent);
+}
+.map [data-action='close'] {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  border-radius: 100vmax;
+}
+.map .find input:focus-visible {
+  outline: none;
+}
+.map .find:focus-within {
+  box-shadow: 0 0 0 2px var(--map-focus);
+}
+.map .find input::-webkit-search-cancel-button {
+  filter: grayscale(1);
+  opacity: 0.6;
+  cursor: pointer;
+}
+.map .find input::placeholder {
+  color: var(--map-muted);
+  opacity: 1;
+}
+.map p {
+  color: var(--map-description);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.map .actions {
+  display: flex;
+  gap: 6px;
+}
+.map .actions button {
+  background: var(--map-soft);
+  color: var(--map-accent);
+  flex: auto;
+  padding: 0 9px;
+}
+.map .permit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.map .permit input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--map-accent);
+}
+.map .stops {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 4px;
+  align-items: center;
+}
+.map .stops button {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-align: left;
+  background: var(--map-field);
+  padding: 0 10px;
+}
+.map .stops button[aria-pressed='true'] {
+  color: var(--map-accent);
+  box-shadow: inset 0 0 0 1.5px;
+}
+.map [data-action='swap'] {
+  grid-area: 1/2/3/3;
+}
+.map .markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.map .markers > * {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  min-height: 0;
+  width: auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.map .number {
+  color: white;
+  background: transparent;
+  text-shadow:
+    0 1px 3px #122344,
+    0 0 4px #193256;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 850;
+  padding: 0 3px;
+  border-radius: 6px;
+}
+.map .number:hover,
+.map .chosen {
+  background: var(--map-primary);
+  color: white;
+  outline: 2px solid white;
+}
+.map .metro,
+.map .pin,
+.map .markers > b {
+  border-radius: 30px;
+  padding: 0 10px;
+  gap: 5px;
+  height: 29px;
+  background: var(--map-panel);
+  box-shadow: var(--map-pin);
+  font-size: 12px;
+}
+.map .metro b {
+  font: 900 13px Arial;
+  color: var(--map-metro);
+}
+.map .metro i {
+  font: 15px Arial;
+  color: var(--map-accent);
+}
+.map .markers .pin,
+.map .markers > b {
+  width: 27px;
+  height: 27px;
+  color: var(--map-accent);
+  padding: 0;
+}
+.map .pin svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.map .pin.full {
+  width: auto;
+  padding: 0 8px;
+  max-width: 182px;
+}
+.map .pin.aircraft svg {
+  fill: currentColor;
+  stroke-width: 1;
+  transform: rotate(32deg);
+}
+.map .markers .pin.aircraft,
+.map .markers .pin.chosen {
+  background: var(--map-primary);
+  color: white;
+}
+.pin:not(.full) span {
+  display: none;
+}
+.pin span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.map .markers > b {
+  background: var(--map-primary);
+  color: white;
+  z-index: 1;
+  pointer-events: none;
+  border: 2px solid white;
+}
+.map .tip {
+  position: absolute;
+  max-width: min(250px, 95%);
+  padding: 10px 14px;
+  pointer-events: none;
+  font-size: 13px;
+}
+.map .gestures,
+.map.fallback :is(.controls, .gestures, .hint) {
+  display: none;
+}
+.fallback .viewport svg {
+  width: 100%;
+  height: 100%;
+  stroke: none;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 1050px) {
+  .map .toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .map .filters {
+    order: 3;
+    flex-basis: 100%;
+    max-width: max-content;
+  }
+  .map .find {
+    flex: auto;
+  }
+  .map .results {
+    width: calc(100% - 32px);
+  }
+}
+@media (pointer: coarse), (max-width: 740px) {
+  .map .gestures {
+    display: grid;
+    position: absolute;
+    bottom: 28px;
+    left: 10px;
+    z-index: 2;
+    font-size: 12px;
+    color: var(--map-accent);
+  }
+  .map .hint {
+    display: none;
+  }
+  .map.active .hint {
+    display: block;
+    left: 133px;
+    bottom: 28px;
+    right: 6px;
+    font-size: 10px;
+  }
+  .map .toolbar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+  .map .find {
+    width: calc(100% - 52px);
+    min-width: 0;
+  }
+  .map .find input {
+    font-size: 16px;
+  }
+  .map .controls {
+    right: 8px;
+    top: unset;
+    bottom: 25px;
+    transform: none;
+    display: flex;
+  }
+  .map .controls button {
+    width: 42px;
+  }
+  .map.active .controls {
+    bottom: 72px;
+  }
+  .map .credit {
+    bottom: 4px;
+    right: 10px;
+    font-size: 10px;
+  }
+  .map .number {
+    font-size: 11px;
+  }
+  .map .results {
+    top: 60px;
+  }
+  .map .card {
+    left: 8px;
+    width: calc(100% - 16px);
+    bottom: 74px;
+    max-height: 42%;
+    padding: 12px;
+    gap: 6px;
+  }
+  .map.routing .card {
+    max-height: 49%;
+    gap: 5px;
+    padding: 10px;
+  }
+  .map.routing .card strong {
+    display: none;
+  }
+  .map.routing .card .permit {
+    order: -1;
+    min-height: 28px;
+  }
+  .map.routing .card small {
+    font-size: 11px;
+    line-height: 1.25;
+    color: var(--map-muted);
+  }
+  .map.routing .stops {
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  }
+  .map.routing .stops button {
+    display: block;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .map.routing .stops [data-action='swap'] {
+    grid-area: 1/2;
+    display: grid;
+    width: 44px;
+    padding: 0;
+  }
+  .map.routing .stops [data-action='swap'] svg {
+    transform: rotate(90deg);
+  }
+  .map.has-card .controls {
+    bottom: auto;
+    top: 64px;
+    display: grid;
+  }
+  .map.has-card .toolbar .filters {
+    display: none;
+  }
+  .map.has-card .controls button {
+    height: 40px;
+    min-height: 36px;
+  }
+  .map .card strong {
+    font-size: 16px;
+  }
+  .map .actions button {
+    min-width: 0;
+  }
+  /* Dedicated mobile fullscreen map mode */
+  .map.mobile-fullscreen {
+    border: 0;
+    border-radius: 0;
+  }
+  .map.mobile-fullscreen .gestures,
+  .map.mobile-fullscreen .hint {
+    display: none;
+  }
+  .map.mobile-fullscreen .toolbar {
+    top: max(10px, env(safe-area-inset-top));
+    left: max(10px, env(safe-area-inset-left));
+    right: max(10px, env(safe-area-inset-right));
+    gap: 8px;
+  }
+  .map.mobile-fullscreen .filters {
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    padding-right: 22px;
+  }
+  .map.mobile-fullscreen [data-action='expand'] {
+    width: 44px;
+    min-height: 44px;
+    background: var(--map-panel);
+    color: var(--map-ink);
+  }
+  .map.mobile-fullscreen .controls {
+    bottom: calc(34px + env(safe-area-inset-bottom));
+    right: max(10px, env(safe-area-inset-right));
+    display: flex;
+    border-radius: 100vmax;
+    overflow: hidden;
+  }
+  .map.mobile-fullscreen .controls button {
+    width: 44px;
+    min-height: 44px;
+  }
+  .map.mobile-fullscreen .controls [data-action='top'] {
+    border-top: 0;
+    border-left: 1px solid var(--map-line);
+  }
+  .map.mobile-fullscreen .credit {
+    bottom: max(6px, env(safe-area-inset-bottom));
+    right: max(10px, env(safe-area-inset-right));
+  }
+  .map.mobile-fullscreen .results {
+    top: calc(max(10px, env(safe-area-inset-top)) + 54px);
+    left: max(10px, env(safe-area-inset-left));
+    width: calc(100% - 20px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    max-height: min(36dvh, 236px);
+    padding: 4px 6px;
+    border-radius: 20px;
+  }
+  .map.mobile-fullscreen .results button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .map.mobile-fullscreen .results strong {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .map.mobile-fullscreen .results small {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+  .map.mobile-fullscreen:has(.results:not([hidden])) .toolbar .filters,
+  .map.mobile-fullscreen:has(.results:not([hidden])) .card,
+  .map.mobile-fullscreen:has(.results:not([hidden])) .controls {
+    display: none;
+  }
+  @media (max-height: 540px) {
+    .map.mobile-fullscreen .results {
+      max-height: min(46dvh, 200px);
+    }
+  }
+  .map.mobile-fullscreen .card {
+    left: max(10px, env(safe-area-inset-left));
+    width: calc(100% - 20px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    max-height: 46dvh;
+    padding: 14px;
+    border-radius: 22px;
+    gap: 8px;
+  }
+  .map.mobile-fullscreen.has-card .controls {
+    top: calc(max(10px, env(safe-area-inset-top)) + 56px);
+    bottom: auto;
+    display: grid;
+    border-radius: 16px;
+  }
+  .map.mobile-fullscreen.has-card .controls [data-action='top'] {
+    border-left: 0;
+    border-top: 1px solid var(--map-line);
+  }
+  .map.mobile-fullscreen.has-card .credit {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  .map .find {
+    padding-left: 10px;
+    gap: 6px;
+  }
+  .map .controls button {
+    width: 36px;
+  }
+  .map .gestures {
+    padding: 0 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

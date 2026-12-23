@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Гид первокурсника института № 8 МАИ: расписание, цифровые сервисы, общежития, стипендии, спорт и ответы на учебные вопросы.">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f0f0f0">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141414">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d15">
   <title>Гид первокурсника · Институт № 8 МАИ</title>
   <link rel="icon" href="/src/icon.svg">
   <link rel="stylesheet" href="/src/style.css">
@@ -13,16 +13,20 @@
 </head>
 <body id="top">
   <a class="skip" href="#content">К содержанию</a>
+  <div class="nav-backdrop" aria-hidden="true"></div>
   <header class="site-header shell">
-    <a class="brand" href="#top"><b>МАИ</b> <span>08</span></a>
+    <a class="brand" href="#top" aria-label="МАИ, институт № 8, в начало гида"><b>МАИ</b> <span>08</span></a>
     <button class="menu" type="button" aria-controls="navigation" aria-expanded="false">Меню</button>
     <nav id="navigation" aria-label="Разделы гида">
-      <a href="#services">Сервисы</a>
-      <a href="#housing">Общежития</a>
-      <a href="#money">Стипендии и льготы</a>
-      <a href="#sport">Спорт</a>
-      <a href="#life">Студенческая жизнь</a>
-      <a class="nav-faq" href="#faq">FAQ</a>
+      <div class="nav-inner">
+        <a href="#services">Сервисы</a>
+        <a href="#campus">Карта</a>
+        <a href="#housing">Общежития</a>
+        <a href="#money">Стипендии и льготы</a>
+        <a href="#sport">Спорт</a>
+        <a href="#life">Студенческая жизнь</a>
+        <a class="nav-faq" href="#faq">FAQ</a>
+      </div>
     </nav>
   </header>
 
@@ -39,19 +43,19 @@
 
     <nav class="quick" aria-label="Быстрый доступ">
       <a class="quick-link quick-primary" href="https://mai.ru/education/studies/schedule/">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/></svg>
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/></svg>
         <strong>Расписание</strong><small>Пары и сессия</small><span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="quick-link" href="https://my.mai.ru/">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
         <strong>Личный кабинет</strong><small>Приказы и справки</small><span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="quick-link" href="https://lms.mai.ru/">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></svg>
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/></svg>
         <strong>LMS</strong><small>Курсы и задания</small><span class="arrow" aria-hidden="true">↗</span>
       </a>
       <a class="quick-link" href="#course-chat">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20 3 22l1.2-5A9 9 0 1 1 8 20Z M8 12h.1m3.9 0h.1m3.9 0h.1"/></svg>
+        <svg class="od-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20 3 22l1.2-5A9 9 0 1 1 8 20Z M8 12h.1m3.9 0h.1m3.9 0h.1"/></svg>
         <strong>Чат курса</strong><small>Как вступить в MAX</small><span class="arrow" aria-hidden="true">↓</span>
       </a>
     </nav>
@@ -62,7 +66,7 @@
       <div class="services-grid">
         <article class="panel">
           <h3>Расписание</h3>
-          <p>Выбери свою группу. Проверяй время, аудиторию и изменения перед занятиями. Расписание сессии опубликовано отдельно.</p>
+          <p>Выбери свою группу. Проверяй время, аудиторию и изменения перед занятиями. Даты сессии выкладывают отдельно.</p>
           <ul class="link-list">
             <li><a href="https://mai.ru/education/studies/schedule/">Расписание на сайте МАИ</a></li>
             <li><a href="https://t.me/maiuniversity_schedule_bot">Бот в Telegram</a></li>
@@ -96,8 +100,20 @@
       </aside>
     </section>
 
+    <section id="campus" class="chapter" aria-labelledby="campus-title">
+      <header class="chapter-head"><span class="chapter-no" aria-hidden="true">02</span><h2 id="campus-title">Карта кампуса</h2></header>
+      <div class="map" role="region" aria-label="Интерактивная 3D-карта кампуса МАИ">
+        <div class="poster">
+          <div class="map-launch">
+            <p>Найдите корпус, общежитие, столовую или постройте пеший маршрут по кампусу на Соколе.</p>
+            <button class="map-open" type="button">Открыть 3D-карту</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="housing" class="chapter" aria-labelledby="housing-title">
-      <header class="chapter-head"><span class="chapter-no" aria-hidden="true">02</span><h2 id="housing-title">Общежития</h2></header>
+      <header class="chapter-head"><span class="chapter-no" aria-hidden="true">03</span><h2 id="housing-title">Общежития</h2></header>
       <div class="two-up">
         <article class="panel">
           <h3>Заселение</h3>
@@ -135,11 +151,11 @@
     </section>
 
     <section id="money" class="chapter" aria-labelledby="money-title">
-      <header class="chapter-head"><span class="chapter-no" aria-hidden="true">03</span><h2 id="money-title">Стипендии и льготы</h2></header>
+      <header class="chapter-head"><span class="chapter-no" aria-hidden="true">04</span><h2 id="money-title">Стипендии и льготы</h2></header>
       <div class="two-up">
         <article class="panel">
           <h3>Стипендии</h3>
-          <p>В первом семестре 2026/27 на очном бюджете академическая стипендия составляет от 3 000 до 12 000 ₽ в месяц в зависимости от баллов при поступлении. После первой сессии учитывают оценки и отсутствие долгов. Повышенную назначают за достижения, социальную оформляют по подтверждённому основанию.</p>
+          <p>В первом семестре 2026/27 на очном бюджете академическая стипендия составляет от 3 000 до 12 000 ₽ в месяц в зависимости от баллов при поступлении. После первой сессии смотрят оценки и наличие долгов. Повышенную назначают за достижения, социальную дают по справке об основании.</p>
           <p>Приказ ищи в личном кабинете. Первокурсникам очной бюджетной формы МАИ оформляет карту «Мир». Выплаты зачисляют до 30-го числа; разные выплаты могут прийти в разные дни.</p>
           <a class="text-link" href="https://mai.ru/press/news/detail.php?ID=175763">Размеры и условия на 2026/27 год</a>
         </article>
@@ -160,16 +176,16 @@
     </section>
 
     <section id="sport" class="chapter" aria-labelledby="sport-title">
-      <header class="chapter-head"><span class="chapter-no" aria-hidden="true">04</span><h2 id="sport-title">Физкультура и спорт</h2></header>
+      <header class="chapter-head"><span class="chapter-no" aria-hidden="true">05</span><h2 id="sport-title">Физкультура и спорт</h2></header>
       <div class="directory">
-        <article><h3>ОФП и медгруппы</h3><p>На общей физической подготовке (ОФП) выполняют упражнения и сдают нормативы. Пройди медосмотр, затем уточни у преподавателя свою группу и площадку. Для специальной медгруппы предусмотрена адаптивная физкультура.</p><a class="text-link" href="https://institutes.mai.ru/engineering/919/">Кафедра физвоспитания</a></article>
+        <article><h3>ОФП и медгруппы</h3><p>На общей физической подготовке (ОФП) выполняют упражнения и сдают нормативы. Пройди медосмотр, затем уточни у преподавателя свою группу и площадку. Для специальной медгруппы ведут адаптивную физкультуру.</p><a class="text-link" href="https://institutes.mai.ru/engineering/919/">Кафедра физвоспитания</a></article>
         <article><h3>Секции и площадки</h3><p>В списке секций есть адреса, телефоны тренеров и виды спорта. Свяжись с тренером, чтобы узнать время набора и можно ли зачесть секцию вместо ОФП.</p><div class="inline-links"><a class="text-link" href="https://mai.ru/campus/locations/sport/sections/stud.php">Список секций</a><a class="text-link" href="https://mai.ru/campus/locations/sport/">Спортивные площадки</a></div></article>
-        <article><h3>Зачёт</h3><p>Заранее уточни требования своей группы. Кафедра указывает регулярное посещение, зачёт по теории и контрольные нормативы. При ограничениях по здоровью покажи преподавателю медзаключение.</p><a class="text-link" href="tel:+74991585758">Кафедра: +7 499 158‑57‑58</a></article>
+        <article><h3>Зачёт</h3><p>Заранее уточни требования своей группы. По требованиям кафедры нужны посещения, зачёт по теории и контрольные нормативы. При ограничениях по здоровью покажи преподавателю медзаключение.</p><a class="text-link" href="tel:+74991585758">Кафедра: +7 499 158‑57‑58</a></article>
       </div>
     </section>
 
     <section id="life" class="chapter" aria-labelledby="life-title">
-      <header class="chapter-head"><span class="chapter-no" aria-hidden="true">05</span><h2 id="life-title">Студенческая жизнь</h2></header>
+      <header class="chapter-head"><span class="chapter-no" aria-hidden="true">06</span><h2 id="life-title">Студенческая жизнь</h2></header>
       <div class="two-up life-grid">
         <article class="panel"><h3>Профбюро института № 8</h3><p>Помогает студентам с организационными вопросами и проводит мероприятия. Загляни в ГУК, зона «А», каб. 611, или напиши ребятам в сообществе.</p><div class="inline-links"><a class="text-link" href="https://institutes.mai.ru/computing/profburo/">Профбюро</a><a class="text-link" href="https://t.me/pb8mai">Канал в Telegram</a></div></article>
         <article class="panel"><h3>Клубы и творчество</h3><p>В каталоге МАИ есть творческие коллективы и технические клубы. Например, Lambda IT занимается программированием: ул. Дубосековская, 9, комнаты 101 и 128, <a href="tel:+74950552896">+7 495 055‑28‑96</a>.</p><a class="text-link" href="https://mai.ru/campus/360/join/">Клубы, адреса и контакты</a></article>
@@ -179,11 +195,11 @@
     </section>
 
     <section id="faq" class="chapter faq" aria-labelledby="faq-title">
-      <header class="chapter-head"><span class="chapter-no" aria-hidden="true">06</span><h2 id="faq-title">Частые вопросы</h2></header>
+      <header class="chapter-head"><span class="chapter-no" aria-hidden="true">07</span><h2 id="faq-title">Частые вопросы</h2></header>
       <div class="faq-grid">
         <div class="faq-group">
           <h3>Учёба</h3>
-          <details><summary>К кому обратиться по учёбе?</summary><p>К <a href="https://institutes.mai.ru/computing/contacts/">начальнику первого курса</a>. По опубликованным контактам это Ольга Сергеевна Селиванова, <a href="mailto:selivanovaos@mai.ru">selivanovaos@mai.ru</a>, приём пн–пт 12:00–15:00. По заданиям и допуску сначала спроси преподавателя.</p></details>
+          <details><summary>К кому обратиться по учёбе?</summary><p>К <a href="https://institutes.mai.ru/computing/contacts/">начальнику первого курса</a>. В контактах института указана Ольга Сергеевна Селиванова, <a href="mailto:selivanovaos@mai.ru">selivanovaos@mai.ru</a>, приём пн–пт 12:00–15:00. По заданиям и допуску сначала спроси преподавателя.</p></details>
           <details><summary>Что делать, если пропустил пару или заболел перед экзаменом?</summary><p>Предупреди преподавателя. Если пропускаешь экзамен по болезни, свяжись с <a href="https://institutes.mai.ru/computing/contacts/">дирекцией</a>, сохрани подтверждающие документы и уточни, как подать заявление на индивидуальные сроки.</p></details>
           <details><summary>Как устроены допуски, зачёты и экзамены?</summary><p>Преподаватель объясняет условия допуска по дисциплине. Сдай требуемые лабораторные и курсовые работы. Даты экзаменов проверь в <a href="https://mai.ru/education/studies/schedule/session/">расписании сессии</a>. Даты пересдач уточни в дирекции.</p></details>
           <details><summary>Что делать при академической задолженности?</summary><p>Свяжись с дирекцией: там сообщат сроки и порядок пересдачи. С преподавателем уточни, что нужно подготовить. Проверяй распоряжения в <a href="https://my.mai.ru/">личном кабинете</a>.</p></details>
@@ -213,7 +229,7 @@
           <h3>Стипендии и льготы</h3>
           <details><summary>Почему не пришла стипендия?</summary><p>Проверь раздел «Приказы» в личном кабинете. Если приказа нет, уточни назначение в дирекции. Если приказ есть, проверь реквизиты в <a href="#money-contacts">стипендиальной группе</a>.</p></details>
           <details><summary>Где заказать справку о доходах?</summary><p>В разделе «Услуги» <a href="https://my.mai.ru/">личного кабинета</a>. Если нужен оригинал, возьми удостоверение личности и приходи в стипендиальную группу, ГАК, каб. 221.</p></details>
-          <details><summary>Как оформить льготный проезд, социальную стипендию или матпомощь?</summary><p>По проезду обратись в <a href="#money-contacts">отдел льготного обеспечения</a>. По социальной стипендии и матпомощи уточни основания и комплект документов в дирекции. Условия опубликованы в разделе <a href="https://mai.ru/education/studies/scholarship/">«Стипендии»</a>.</p></details>
+          <details><summary>Как оформить льготный проезд, социальную стипендию или матпомощь?</summary><p>По проезду обратись в <a href="#money-contacts">отдел льготного обеспечения</a>. По социальной стипендии и матпомощи уточни основания и комплект документов в дирекции. Условия собраны в разделе <a href="https://mai.ru/education/studies/scholarship/">«Стипендии»</a>.</p></details>
         </div>
         <div class="faq-group">
           <h3>Здоровье и помощь</h3>
