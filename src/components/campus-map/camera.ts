@@ -34,10 +34,10 @@ export function createCamera(canvas: HTMLCanvasElement, invalidate: () => void) 
     for (const [x, z] of points) bounds.expandByPoint(new T.Vector2(c * x - s * z, s * x + c * z))
     const center = bounds.getCenter(new T.Vector2()),
       size = bounds.getSize(new T.Vector2())
-    const margin = overview ? 52 : points.length === 1 ? (points[0] === aircraft.p ? 68 : 210) : 95
+    const margin = overview ? 82 : points.length === 1 ? (points[0] === aircraft.p ? 68 : 210) : 95
     const zoom = Math.min(
-      (width * (overview ? 0.91 : 0.83)) / (size.x + margin),
-      (height * 0.88) / (size.y * cos + margin),
+      (width * (overview ? 0.88 : 0.83)) / (size.x + margin),
+      (height * (overview ? 0.8 : 0.88)) / (size.y * cos + margin),
       controls.maxZoom,
     )
     const dest = new T.Vector3(c * center.x + s * center.y, 0, c * center.y - s * center.x)
@@ -64,7 +64,7 @@ export function createCamera(canvas: HTMLCanvasElement, invalidate: () => void) 
     camera.right = w / 2
     camera.top = h / 2
     camera.bottom = -h / 2
-    camera.setViewOffset(w, h, (right - left) / 2, bottom / 2, w, h)
+    camera.setViewOffset(w, h, (right - left) / 2, bottom / 2 - 22, w, h)
     controls.minZoom = Math.min(width / 1200, height / 1050)
     controls.maxZoom = Math.min(w, h) / 65
     camera.updateProjectionMatrix()

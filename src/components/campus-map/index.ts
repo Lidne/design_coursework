@@ -2,16 +2,16 @@ import * as T from 'three'
 import type { MapTheme } from './theme'
 import { aircraft, data, reduced } from './model'
 import { sceneFor } from './scene'
-import { interfaceFor } from './ui'
+import { interfaceFor, type MapUIOptions } from './ui'
 import { interactions } from './interaction'
 import { markers } from './markers'
 import { routeLayer } from './route-render'
 import './map.css'
 
-export function mount(root: HTMLElement, theme: MapTheme) {
+export function mount(root: HTMLElement, theme: MapTheme, options: MapUIOptions = {}) {
   const abort = new AbortController()
   const { signal } = abort
-  const ui = interfaceFor(root, signal)
+  const ui = interfaceFor(root, signal, options)
   const { state, get } = ui
   const canvas = root.querySelector('canvas')!
   const viewport = get('.viewport')

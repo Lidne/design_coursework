@@ -46,7 +46,11 @@ const button = (id: string, title: string, svg = id) =>
   '">' +
   icon(svg) +
   '</button>'
-export function interfaceFor(root: HTMLElement, signal: AbortSignal) {
+export interface MapUIOptions {
+  fullscreen?: boolean
+  onCollapse?: () => void
+}
+export function interfaceFor(root: HTMLElement, signal: AbortSignal, options: MapUIOptions = {}) {
   root.innerHTML = `
     <div class="viewport"><canvas tabindex="0" aria-label="Карта МАИ. Стрелки вращают, Shift и стрелки перемещают, плюс и минус меняют масштаб"></canvas>
       <div class="markers"></div><div class="tip" hidden></div></div>
@@ -59,7 +63,7 @@ export function interfaceFor(root: HTMLElement, signal: AbortSignal) {
     <div class="controls">${button('plus', 'Приблизить') + button('minus', 'Отдалить') + button('top', 'Вид сверху') + button('reset', 'Весь кампус')}</div>
     <div class="card" tabindex="-1" hidden aria-live="polite"></div>
     <button class="gestures" data-action="gestures">Управлять картой</button>
-    <small class="hint">Вращайте мышью · Перемещайте правой кнопкой</small>
+    <small class="hint">Вращайте мышью · Ctrl + колесо для масштаба</small>
     <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>`
   const get = (q: string) => root.querySelector<HTMLElement>(q)!
   const input = root.querySelector('input')!
@@ -92,9 +96,14 @@ export function interfaceFor(root: HTMLElement, signal: AbortSignal) {
       .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === group)))
     state.update()
   }
+  const placeholder = () => {
+    input.placeholder =
+      state.edit === 0 ? 'Точка А: откуда' : state.edit === 1 ? 'Точка Б: куда' : 'Корпус или место'
+  }
   function hide() {
     results.hidden = true
     input.value = ''
+    placeholder()
   }
   function search() {
     const normalize = (s: string) =>
@@ -149,6 +158,7 @@ export function interfaceFor(root: HTMLElement, signal: AbortSignal) {
     root.classList.toggle('has-card', !!html)
     root.classList.toggle('routing', !!card.querySelector('.stops'))
     if (html) card.focus({ preventScroll: true })
+    placeholder()
     state.update()
   }
   function focus() {
@@ -189,7 +199,7 @@ export function interfaceFor(root: HTMLElement, signal: AbortSignal) {
         const d = gap(p)!
         return [
           (i ? 'Б' : 'А') +
-            ' — от ' +
+            ': от ' +
             stop +
             ' до ' +
             (p.b ? 'здания' : 'точки') +
@@ -234,10 +244,14 @@ export function interfaceFor(root: HTMLElement, signal: AbortSignal) {
     root.classList.toggle('active', on)
     get('.gestures').textContent = on ? 'Завершить' : 'Управлять картой'
     get('.hint').textContent = on
-      ? 'Свайп — вращать · Два пальца — двигать и менять масштаб'
-      : 'Вращайте мышью · Перемещайте правой кнопкой'
+      ? 'Свайп: вращать · 2 пальца: двигать и масштаб'
+      : 'Вращайте мышью · Ctrl + колесо для масштаба'
   }
   function expand() {
+    if (options.fullscreen && options.onCollapse) {
+      options.onCollapse()
+      return
+    }
     const on = root.classList.toggle('expanded')
     const b = get('[data-action=expand]')
     b.title = on ? 'Свернуть карту' : 'Раскрыть карту'
@@ -363,6 +377,14 @@ export function interfaceFor(root: HTMLElement, signal: AbortSignal) {
     { signal },
   )
   filter('Все')
+  if (options.fullscreen) {
+    root.classList.add('expanded', 'mobile-fullscreen')
+    const b = get('[data-action=expand]')
+    b.title = 'Закрыть карту'
+    b.setAttribute('aria-label', b.title)
+    b.innerHTML = icon('close')
+    activate(true)
+  }
   return { state, get, choose }
 }
 export type UI = ReturnType<typeof interfaceFor>

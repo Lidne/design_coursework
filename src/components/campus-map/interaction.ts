@@ -42,7 +42,8 @@ export function interactions(
   canvas.addEventListener(
     'wheel',
     (e) => {
-      if (document.activeElement !== canvas && !state.active && !e.ctrlKey) e.stopImmediatePropagation()
+      const canZoom = state.active || Boolean(canvas.closest('.map.expanded')) || e.ctrlKey || e.metaKey
+      if (!canZoom) e.stopImmediatePropagation()
     },
     { capture: true, signal },
   )
