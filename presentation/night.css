@@ -1,0 +1,7 @@
+/* @theme mai08-night */
+@import 'mai08';
+section{background:#0b0d15;color:#f2f2fa;--key:#b7afff;--lime:#c3f573;--night:#101128}
+section.dark,section.lead{background:#060715}
+section.purple{background:#302177}
+.team>div,.swatches span:nth-child(3){background:#202232}
+.rows>div{border-color:#515469}
