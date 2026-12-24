@@ -674,16 +674,26 @@ details[open] > summary::after { transform: translateY(3px) rotate(225deg); }
   white-space: nowrap;
 }
 .catalog-body { padding: 0 var(--pad) 22px; }
-#student-benefits[open] { background: transparent; border-color: transparent; box-shadow: none; }
-#student-benefits[open] > summary { background: var(--surface); }
-#student-benefits .catalog-body { padding: var(--gap) 0 0; }
+#student-benefits .catalog-body {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: var(--gap);
+}
+.benefits-grid .panel {
+  padding: var(--pad-medium);
+  border-color: var(--line);
+  border-radius: var(--radius-module);
+  background-color: color-mix(in oklch, var(--surface), var(--fg) 3%);
+  transition: background-color var(--t-fast) var(--ease-out), box-shadow var(--t-mid) var(--ease-out);
+}
+.benefits-grid .panel:focus-within { background-color: color-mix(in oklch, var(--surface), var(--action) 7%); }
+.benefits-grid .panel:focus-within h3 { color: var(--action); }
 .benefits-grid .panel:last-child { grid-column: 1 / -1; }
 @media (min-width: 1101px) {
   .benefits-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .benefits-grid .panel, .benefits-grid .panel:last-child { grid-column: span 2; }
   .benefits-grid .panel:nth-child(-n+2) { grid-column: span 3; }
 }
-.benefits-note { margin: 14px var(--pad) 0; font-size: .875rem; }
+.benefits-note { margin-top: 14px; font-size: .875rem; }
 .student-discounts { margin-top: var(--gap); }
 
 .dorm-list { margin-top: 14px; padding: 0; list-style: none; }
@@ -740,7 +750,7 @@ details[open] > summary::after { transform: translateY(3px) rotate(225deg); }
   border-radius: 24px;
   transition: background-color var(--t-fast) var(--ease-out);
 }
-.directory article h3 { transition: color var(--t-fast) var(--ease-out); }
+.directory article h3, .benefits-grid h3 { transition: color var(--t-fast) var(--ease-out); }
 .directory article + article { border-top: 1px solid var(--line); }
 .directory article > :nth-child(3) { justify-self: start; }
 .inline-links { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -841,7 +851,8 @@ details[open] > summary::after { transform: translateY(3px) rotate(225deg); }
   .dorm-list li:hover + li { border-top-color: transparent; }
   .directory article:hover { background: color-mix(in oklch, var(--accent) 4.5%, transparent); border-top-color: transparent; }
   .directory article:hover + article { border-top-color: transparent; }
-  .directory article:hover h3 { color: var(--action); }
+  .benefits-grid .panel:hover { background-color: color-mix(in oklch, var(--surface), var(--action) 7%); }
+  .directory article:hover h3, .benefits-grid .panel:hover h3 { color: var(--action); }
 }
 
 /* Focus-visible parity for keyboard users */
